@@ -76,7 +76,7 @@ export async function GET(
     );
   }
 
-  if (!/^[0-9a-f-]{36}$/i.test(jobId)) {
+  if (!/^\d+$/.test(jobId)) {
     return NextResponse.json(
       { error: 'Invalid discovery job ID.' },
       { status: 400 }
