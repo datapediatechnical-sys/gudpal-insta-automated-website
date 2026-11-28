@@ -1,3 +1,4 @@
+import os
 """Multi-source Delhi NCR event discovery with fresh-batch replacement."""
 from config.settings import PROJECT_SETTINGS
 from discovery.category_recommender import recommend_category
@@ -191,7 +192,14 @@ def run_discovery(max_events=10, save_to_neon=False, target_age=50, location="De
 
     stats["source_errors"] = len(source_errors)
     stats["results_returned"] = len(discovered)
-    output_path = save_events(discovered, settings["storage"]["output_file"])
+    #output_path = save_events(discovered, settings["storage"]["output_file"]) for local 
+    output_path = None
+
+    if not os.getenv("VERCEL"):
+        output_path = save_events(
+            discovered,
+            settings["storage"]["output_file"],
+        ) # for deployment
     if neon and session_id:
         neon.complete_discovery_session(session_id, stats, source_errors)
     print("\nDISCOVERY SUMMARY")
