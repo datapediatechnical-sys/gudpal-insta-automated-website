@@ -58,7 +58,8 @@ def _source_candidates(source):
     return list(dict.fromkeys(urls))
 
 
-def run_discovery(max_events=10, save_to_neon=False, target_age=50, location="Delhi NCR", source_mode="all", official_source="all", third_party_source="all",search_query="",):
+#def run_discovery(max_events=10, save_to_neon=False, target_age=50, location="Delhi NCR", source_mode="all", official_source="all", third_party_source="all",search_query="",):
+def run_discovery(max_events=10, save_to_neon=False, target_age=50, location="Delhi NCR", source_mode="all", official_source="all", third_party_source="all", search_query="", session_id=None):
     """Search web first, then official organisers, then third-party platforms."""
     if location != "Delhi NCR":
         raise ValueError("This build is configured for Delhi NCR discovery only.")
@@ -71,7 +72,13 @@ def run_discovery(max_events=10, save_to_neon=False, target_age=50, location="De
 
     settings = PROJECT_SETTINGS
     neon = NeonStore() if save_to_neon else None
-    session_id = neon.start_discovery_session(int(target_age), location, int(max_events)) if neon else None
+    #session_id = neon.start_discovery_session(int(target_age), location, int(max_events)) if neon else None
+    if neon and session_id is None:
+        session_id = neon.start_discovery_session(
+            int(target_age),
+            location,
+            int(max_events),
+        )
     discovered = []
     seen_urls = set()
     seen_fingerprints = set()
