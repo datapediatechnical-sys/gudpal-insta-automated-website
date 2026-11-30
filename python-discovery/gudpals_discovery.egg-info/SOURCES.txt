@@ -1,0 +1,8 @@
+api.py
+pyproject.toml
+gudpals_discovery.egg-info/PKG-INFO
+gudpals_discovery.egg-info/SOURCES.txt
+gudpals_discovery.egg-info/dependency_links.txt
+gudpals_discovery.egg-info/requires.txt
+gudpals_discovery.egg-info/top_level.txt
+tests/test_multi_source_discovery.py

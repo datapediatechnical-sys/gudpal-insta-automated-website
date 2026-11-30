@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: gudpals-discovery
+Version: 0.1.0
+Requires-Python: >=3.12
+Requires-Dist: apify-client
+Requires-Dist: psycopg[binary]
+Requires-Dist: python-dotenv
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: requests
+Requires-Dist: beautifulsoup4
+Requires-Dist: ddgs

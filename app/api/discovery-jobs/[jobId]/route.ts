@@ -67,11 +67,13 @@ export async function GET(
   { params }: RouteContext
 ) {
   const { jobId } = params;
-  const apiUrl = process.env.PYTHON_DISCOVERY_API_URL;
+  const apiUrl =
+    process.env.BACKEND_INTERNAL_URL ??
+    process.env.PYTHON_DISCOVERY_API_URL;
 
   if (!apiUrl) {
     return NextResponse.json(
-      { error: 'Python discovery API URL is missing.' },
+      { error: 'Python discovery API URL is configured.' },
       { status: 500 }
     );
   }

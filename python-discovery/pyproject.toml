@@ -13,5 +13,8 @@ dependencies = [
     "ddgs",
 ]
 
+[tool.setuptools]
+py-modules = ["api"]
+
 [tool.vercel]
 entrypoint = "api:app"

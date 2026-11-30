@@ -1,4 +1,3 @@
-
 import { neon } from '@neondatabase/serverless';
 import { NextResponse } from 'next/server';
 
@@ -47,7 +46,7 @@ export async function GET() {
         review_status,
         admin_category,
         discovered_at
-      FROM event_discoveries
+      FROM public.event_discoveries
       ORDER BY
         CASE relevance_category
           WHEN 'senior_relevant' THEN 1
@@ -65,7 +64,10 @@ export async function GET() {
     console.error('Discovery fetch error:', error);
 
     return NextResponse.json(
-      { error: 'Failed to fetch discoveries' },
+      {
+        error: 'Failed to fetch discoveries',
+        details: error instanceof Error ? error.message : String(error),
+      },
       { status: 500 }
     );
   }

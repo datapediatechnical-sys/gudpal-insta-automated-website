@@ -68,7 +68,9 @@ import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
-  const apiUrl = process.env.PYTHON_DISCOVERY_API_URL;
+  const apiUrl =
+    process.env.BACKEND_INTERNAL_URL ??
+    process.env.PYTHON_DISCOVERY_API_URL;
 
   if (!apiUrl) {
     return NextResponse.json(
